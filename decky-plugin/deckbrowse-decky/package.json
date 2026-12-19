@@ -1,0 +1,20 @@
+{
+  "name": "deckbrowse-decky",
+  "version": "1.0.0",
+  "description": "Decky Loader plugin for DeckBrowse — Steam deals, new releases, and local mail inbox inside SteamOS Quick Access Menu.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w"
+  },
+  "dependencies": {
+    "@decky/api": "^1.0.0",
+    "@decky/ui": "^4.0.0",
+    "react": "^18.2.0",
+    "react-icons": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,24 @@
+appId: com.deckbrowse.app
+productName: DeckBrowse
+directories:
+  output: dist-electron
+  buildResources: packaging
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  category: Network
+  icon: public/assets/aistudio/_______Steam_Deck_____________________5cd71bb7.png
+  synopsis: Opera GX-inspired gaming browser for Steam Deck
+  executableName: deckbrowse
+  desktop:
+    Name: DeckBrowse
+    StartupWMClass: DeckBrowse
+    Categories: Network;WebBrowser;Game;
+appImage:
+  artifactName: DeckBrowse-${version}-x86_64.AppImage

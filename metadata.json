@@ -1,0 +1,6 @@
+{
+  "name": "DeckBrowse",
+  "description": "An Opera GX-inspired gaming web browser crafted natively for Steam Deck (SteamOS / Gamescope 1280×800) with custom Speed Dial, multi-engine search, controller navigation, virtual keyboard, and standalone AppImage packaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

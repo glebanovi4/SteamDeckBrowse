@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #050811;
+  --color-abyss: #0B132B;
+  --color-surface: #1C2541;
+  --color-surface-elevated: #243054;
+  --color-accent-cyan: #00D4FF;
+  --color-accent-blue: #3A86FF;
+  --font-display: "Exo 2", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #050811;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #00D4FF;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* OLED true-black extension mode */
+.ext-oled {
+  --color-void: #000000;
+  --color-abyss: #05060a;
+  --color-surface: #101522;
+}
+.ext-oled .deck-shell-bg {
+  background-color: #000000 !important;
+}
+.ext-oled .deck-rail-bg {
+  background-color: #000000 !important;
+}
+
+/* High-visibility gamepad focus extension */
+.ext-high-focus .gamepad-focused {
+  box-shadow: 0 0 0 3px #00D4FF, 0 0 34px rgba(0, 212, 255, 0.72) !important;
+}
+
+/* New Year festive theme extension */
+.ext-newyear .deck-accent-glow {
+  box-shadow: 0 0 28px rgba(255, 196, 61, 0.25), 0 0 18px rgba(0, 212, 255, 0.22);
+}
+
+/* Custom sleek dark scrollbar for drawers and viewports */
+.deck-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.deck-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.deck-scroll::-webkit-scrollbar-thumb {
+  background: rgba(58, 134, 255, 0.28);
+  border-radius: 9999px;
+}
+
+.deck-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.55);
+}
+
+/* GPU-accelerated ambient & interaction animations */
+@keyframes deck-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-18px, -14px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes deck-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes deck-logo-pulse {
+  0%, 100% {
+    box-shadow: 0 0 26px rgba(0, 212, 255, 0.22), 0 0 0 1px rgba(0, 212, 255, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 42px rgba(0, 212, 255, 0.48), 0 0 0 1px rgba(0, 212, 255, 0.65);
+  }
+}
+
+@keyframes deck-shimmer {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes deck-splash-bar {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scaleX(0.85);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes deck-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes deck-drawer-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes deck-kb-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes deck-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes deck-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(38px, 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes deck-garland-twinkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.animate-deck-drift {
+  animation: deck-drift 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-deck-float {
+  animation: deck-float 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-deck-logo-pulse {
+  animation: deck-logo-pulse 3.2s ease-in-out infinite;
+}
+
+.animate-deck-splash-bar {
+  transform-origin: left center;
+  animation: deck-splash-bar 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-deck-fade-in {
+  animation: deck-fade-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-deck-drawer-in {
+  animation: deck-drawer-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-deck-kb-in {
+  animation: deck-kb-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-deck-pop-in {
+  animation: deck-pop-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.deck-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.deck-btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  pointer-events: none;
+}
+.deck-btn-sheen:hover::after {
+  animation: deck-shimmer 0.65s ease-out;
+}
+
+.deck-snow {
+  animation: deck-snowfall linear infinite;
+  will-change: transform, opacity;
+}
+
+.deck-garland-bulb {
+  animation: deck-garland-twinkle 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.no-motion *,
+.no-motion *::after,
+.no-motion *::before {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-deck-drift,
+  .animate-deck-float,
+  .animate-deck-logo-pulse,
+  .animate-deck-splash-bar,
+  .animate-deck-fade-in,
+  .animate-deck-drawer-in,
+  .animate-deck-kb-in,
+  .animate-deck-pop-in,
+  .deck-snow,
+  .deck-garland-bulb {
+    animation: none !important;
+  }
+}
+
+/* Controller spatial focus ring */
+.gamepad-focused {
+  box-shadow: 0 0 0 2.5px #00D4FF, 0 0 24px rgba(0, 212, 255, 0.45);
+}
+
+/* Hide scrollbars cleanly on horizontal tab bar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

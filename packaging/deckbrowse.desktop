@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=DeckBrowse
+Comment=Gaming Web Browser optimized for Steam Deck (1280x800)
+Exec=/home/deck/Applications/DeckBrowse.AppImage --no-sandbox --enable-gpu-rasterization --ignore-gpu-blocklist --enable-features=VaapiVideoDecoder %U
+Icon=deckbrowse
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;Game;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupWMClass=DeckBrowse
+Keywords=steam;deck;browser;gaming;
